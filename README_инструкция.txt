@@ -62,6 +62,15 @@
      - http://127.0.0.1:9090/targets (все цели UP)
   3) Добавьте в дашборд "Учебный стенд" панель "Активные TCP-соединения":
      node_netstat_Tcp_CurrEstab
-  4) Запустите нагрузку на HTTPS:
+   4) Запустите нагрузку на HTTPS:
      while true; do curl -s -o /dev/null https://redsite.ru:3000; done
      Сравните curl с флагом -k и без, снимите скриншот дашборда 1860 и панели node_netstat_Tcp_CurrEstab, остановите цикл (Ctrl+C).
+
+======================================================================
+5. СБРОС ПАРОЛЯ GRAFANA (если забыли пароль от admin)
+======================================================================
+sudo grafana-cli --homepath /usr/share/grafana --config /etc/grafana/grafana.ini --configOverrides="cfg:default.paths.data=/var/lib/grafana" admin reset-admin-password LabPass1
+sudo systemctl restart grafana-server
+
+Если после этого не пускает — проверить, где лежит база grafana.db:
+sudo find / -name "grafana.db" 2>/dev/null
