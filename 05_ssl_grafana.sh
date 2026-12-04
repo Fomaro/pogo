@@ -15,10 +15,11 @@ WORK_DIR="/home/${SUDO_USER:-root}/ssl_redsite"
 mkdir -p "$WORK_DIR"
 cd "$WORK_DIR"
 
-echo "=== Генерация корневого и доменного сертификатов для redsite.ru (пароль rootCA.key: CertPass1) ==="
-openssl genrsa -aes128 -passout pass:CertPass1 -out rootCA.key 2048
+echo "=== Генерация корневого и доменного сертификатов для redsite.ru ==="
+echo "Сейчас OpenSSL запросит пароль для корневого закрытого ключа (запомните его, он понадобится 2 раза)."
+openssl genrsa -aes128 -out rootCA.key 2048
 
-openssl req -x509 -new -nodes -key rootCA.key -passin pass:CertPass1 -sha256 -days 365 -out rootCA.crt \
+openssl req -x509 -new -nodes -key rootCA.key -sha256 -days 365 -out rootCA.crt \
   -subj "/C=RU/ST=Murom/L=Murom/O=RS/CN=redsite.ru/emailAddress=admin@redsite.ru"
 
 echo "00" > rootCA.srl
@@ -37,7 +38,8 @@ openssl genrsa -out redsite.ru.key 2048
 openssl req -new -key redsite.ru.key -out redsite.ru.csr \
   -subj "/C=RU/ST=Murom/L=Murom/O=RS/CN=redsite.ru/emailAddress=admin@redsite.ru"
 
-openssl x509 -req -in redsite.ru.csr -CA rootCA.crt -CAkey rootCA.key -passin pass:CertPass1 -CAserial rootCA.srl \
+echo "Введите пароль от rootCA.key для подписи сертификата домена:"
+openssl x509 -req -in redsite.ru.csr -CA rootCA.crt -CAkey rootCA.key -CAserial rootCA.srl \
   -out redsite.ru.crt -days 365 -sha256 -extfile v3.ext
 
 echo "=== Установка сертификатов в систему и хранилище доверия РЕД ОС ==="

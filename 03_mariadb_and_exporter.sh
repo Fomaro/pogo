@@ -18,7 +18,7 @@ echo "Установите пароль root MariaDB: 123 (на остальны
 mysql_secure_installation
 
 DB_ROOT_PASS="123"
-EXP_PASS="MonPass1"
+EXP_PASS="123"
 
 echo "=== Создание пользователя мониторинга с минимальными правами (MAX_USER_CONNECTIONS 3) ==="
 mysql -u root -p"$DB_ROOT_PASS" << EOF
